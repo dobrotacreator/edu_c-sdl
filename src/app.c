@@ -130,37 +130,8 @@ handleInput() {
                         printf("%i\n", 4);
                         break;
                 }
-            case SDL_WINDOWEVENT:
-                switch (ev.window.event) {
-                    case SDL_WINDOWEVENT_RESIZED:
-                        needResize = true;
-                        handleWinResize();
-                        break;
-                }
         }
         break;
-    }
-}
-
-static inline void
-handleWinResize() {
-    if (needResize) {
-        int width;
-        int height;
-        SDL_GetWindowSize(state.window, &width, &height);
-        float aspectRatio = (float)width / (float)height;
-
-        if (aspectRatio != ASPECT_RATIO) {
-            if (aspectRatio > ASPECT_RATIO) {
-                height = (1.0f / ASPECT_RATIO) * width;
-            } else {
-                width = ASPECT_RATIO * height;
-            }
-            printf("Setting window size to %d, %d, aspect ratio: %f\n",
-                   width, height, (float)width / (float)height);
-        }
-        SDL_SetWindowSize(state.window, width, height);
-        needResize = false;
     }
 }
 
