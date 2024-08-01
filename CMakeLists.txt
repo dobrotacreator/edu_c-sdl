@@ -29,6 +29,7 @@ if(MSVC)
     add_compile_options(/arch:AVX2) # make sure SIMD optimizations take place
 endif()
 
+add_subdirectory(external/cglm-0.9.5)
 
 set(SDL_STATIC ON)
 add_subdirectory(external/SDL2-2.30.5)
@@ -37,6 +38,7 @@ set(BUILD_SHARED_LIBS OFF)
 add_subdirectory(external/SDL2_image-2.8.2)
 
 include_directories(
+    external/cglm-0.9.5/include/
     external/SDL2-2.30.5/include/
     external/SDL2_image-2.8.2/include/
 )
@@ -71,6 +73,7 @@ target_include_directories("${CMAKE_PROJECT_NAME}" PUBLIC "${CMAKE_CURRENT_SOURC
 
 target_link_libraries(${CMAKE_PROJECT_NAME}
                         PRIVATE
+                        cglm
                         SDL2::SDL2-static
                         SDL2_image::SDL2_image-static
 )
